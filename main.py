@@ -1,9 +1,27 @@
-"""One Line: The Fridge at Midnight — writes the entry line to /output/entry.txt."""
+"""One Line: The Fridge at Midnight.
+
+Writes the single entry line to /output/entry.txt for the grader.
+The line is told by the fridge itself: a small midnight betrayal,
+a beep, an accusation, and a surprisingly gentle closing.
+"""
+
 import os
 
-LINE = "12:21 a.m. You ate the emergency chocolate behind the broccoli and buried the wrapper. I beeped. You said 'snitch' and closed me gently."
-assert 1 <= len(LINE) <= 280, len(LINE)
+LINE = (
+    "12:21 a.m. You ate the emergency chocolate behind the broccoli "
+    "and buried the wrapper. I beeped. You said 'snitch' and closed me gently."
+)
 
-os.makedirs("/output", exist_ok=True)  # grader sandbox output dir
-with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-    f.write(LINE)
+MAX_CHARS = 280
+OUTPUT_PATH = "/output/entry.txt"
+
+
+def main() -> None:
+    assert 1 <= len(LINE) <= MAX_CHARS, len(LINE)
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as handle:
+        handle.write(LINE)
+
+
+if __name__ == "__main__":
+    main()
