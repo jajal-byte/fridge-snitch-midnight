@@ -17,6 +17,7 @@ OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
+    # Guard the brief's character cap before writing anything.
     assert 1 <= len(LINE) <= MAX_CHARS, len(LINE)
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as handle:
